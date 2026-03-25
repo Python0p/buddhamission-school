@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl bg-white/10 border border-white/20 shadow-xl;
+  }
+  .glass-dark {
+    @apply backdrop-blur-xl bg-black/10 border border-white/10 shadow-xl;
+  }
+  .glass-card {
+    @apply backdrop-blur-md bg-white/60 dark:bg-white/5 border border-white/40 dark:border-white/10 shadow-lg rounded-2xl;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-orange-500/30 hover:scale-105 active:scale-95;
+  }
+  .btn-secondary {
+    @apply backdrop-blur-md bg-white/20 dark:bg-white/10 border border-white/30 dark:border-white/20 text-gray-800 dark:text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 hover:bg-white/30 dark:hover:bg-white/20 hover:scale-105 active:scale-95;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-gray-900 dark:text-white;
+  }
+  .section-subtitle {
+    @apply text-lg text-gray-600 dark:text-gray-400 mt-3 max-w-2xl mx-auto;
+  }
+}
+
+/* Liquid Glass Orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #f97316;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ea580c;
+}
